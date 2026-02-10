@@ -1,0 +1,466 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 2 - Company Info</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        background-color: #ffffff;
+      }
+
+      /* Left Panel - Company Info */
+      .left-panel {
+        width: 380px;
+        background-color: #1e3a8a; /* Deep Blue */
+        color: white;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+      }
+
+      .company-logo {
+        font-size: 32px;
+        font-weight: 900;
+        margin-bottom: 60px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .info-card {
+        background-color: #2563eb; /* Slightly lighter blue */
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+      }
+
+      .info-item {
+        margin-bottom: 20px;
+      }
+      .info-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .info-label {
+        font-size: 14px;
+        color: #bfdbfe;
+        margin-bottom: 4px;
+        font-weight: 500;
+        display: block;
+      }
+
+      .info-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        display: block;
+      }
+
+      .web-link {
+        color: #ffffff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 2px;
+        font-size: 16px;
+        display: inline-block;
+        margin-top: 4px;
+      }
+
+      .left-bg-pattern {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        background-image:
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 20%
+          ),
+          radial-gradient(
+            circle at 90% 90%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 20%
+          );
+        /* Note: gradients are generally avoided per instructions, but simple radial/linear for subtle texture in pure CSS is often better than images. 
+               If strict "no gradient" rule applies, I will use solid color shapes. 
+               Reverting to solid shapes for safety. */
+        background: none;
+      }
+
+      .circle-deco {
+        position: absolute;
+        bottom: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      /* Right Panel - Timeline */
+      .right-panel {
+        flex: 1;
+        padding: 60px 80px;
+        background-color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .page-header {
+        margin-bottom: 40px;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 20px;
+      }
+
+      .page-title {
+        font-size: 36px;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 0;
+        margin-bottom: 10px;
+      }
+
+      .page-subtitle {
+        font-size: 18px;
+        color: #64748b;
+        font-weight: 500;
+        margin: 0;
+      }
+
+      .timeline-container {
+        position: relative;
+        padding-left: 20px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Vertical Line */
+      .timeline-line {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 27px; /* adjusted for dot center */
+        width: 2px;
+        background-color: #cbd5e1;
+        z-index: 0;
+      }
+
+      .timeline-item {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        z-index: 1;
+        margin-bottom: 15px; /* Adjust spacing */
+      }
+
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background-color: #fff;
+        border: 3px solid #3b82f6;
+        margin-right: 30px;
+        margin-top: 5px;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 4px #eff6ff;
+      }
+
+      .timeline-highlight .timeline-dot {
+        background-color: #2563eb;
+        border-color: #1e40af;
+        width: 20px;
+        height: 20px;
+        margin-left: -2px; /* Center alignment adjustment */
+        margin-right: 28px;
+      }
+
+      .timeline-content {
+        flex: 1;
+      }
+
+      .timeline-date {
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 700;
+        color: #2563eb;
+        font-size: 18px;
+        margin-bottom: 2px;
+        display: inline-block;
+        width: 100px;
+      }
+
+      .timeline-desc {
+        font-size: 16px;
+        color: #334155;
+        font-weight: 400;
+        display: inline-block;
+      }
+
+      .timeline-highlight .timeline-date {
+        font-size: 20px;
+        color: #1e3a8a;
+      }
+
+      .timeline-highlight .timeline-desc {
+        font-size: 18px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .badge-future {
+        background-color: #dbeafe;
+        color: #1e40af;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 12px;
+        margin-left: 10px;
+        font-weight: 600;
+        vertical-align: middle;
+      }
+
+      .stat-icon {
+        width: 24px;
+        text-align: center;
+        margin-right: 8px;
+        color: #93c5fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Left Panel: Company Info -->
+      <div class="left-panel">
+        <div class="company-logo">
+          <div
+            style="
+              background: white;
+              color: #1e3a8a;
+              width: 40px;
+              height: 40px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 20px;
+            "
+          >
+            <i class="fas fa-cube"></i>
+          </div>
+          <span>KOINBIZ</span>
+        </div>
+        <div style="margin-bottom: 30px">
+          <p
+            style="
+              font-size: 24px;
+              font-weight: 700;
+              line-height: 1.3;
+              margin-bottom: 10px;
+              color: #fff;
+            "
+          >
+            주식회사 이모시스
+          </p>
+          <p style="font-size: 14px; color: #bfdbfe; line-height: 1.6">
+            인테리어 산업의 디지털 전환을 선도하는<br />IT 전문 기업
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="info-item">
+            <span class="info-label"
+              ><i class="fas fa-user-tie stat-icon"></i>대표이사</span
+            >
+            <span class="info-value">황치환</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label"
+              ><i class="far fa-calendar-alt stat-icon"></i>설립일</span
+            >
+            <span class="info-value">2003년 10월 4일</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label"
+              ><i class="fas fa-coins stat-icon"></i>자본금</span
+            >
+            <span class="info-value">7억원</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label"
+              ><i class="fas fa-globe stat-icon"></i>웹사이트</span
+            >
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <a class="web-link" href="http://www.koinbiz.com"
+                >www.koinbiz.com</a
+              >
+              <a class="web-link" href="https://erp.koinbiz.com"
+                >erp.koinbiz.com</a
+              >
+            </div>
+          </div>
+        </div>
+        <!-- Decorative Circle -->
+        <div class="circle-deco"></div>
+      </div>
+      <!-- Right Panel: Timeline -->
+      <div class="right-panel">
+        <div class="page-header">
+          <h1 class="page-title">History &amp; Milestone</h1>
+          <p class="page-subtitle">
+            B2B HUB에서 SaaS 기반 에코시스템으로의 진화 과정
+          </p>
+        </div>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          <!-- 2026 -->
+          <div class="timeline-item timeline-highlight">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2026.05</span>
+              <span class="timeline-desc"
+                >시스템 Ver 3.0 발표 및 Re-open
+                <span class="badge-future">COMING SOON</span><br />
+                <span
+                  style="
+                    font-size: 14px;
+                    color: #64748b;
+                    font-weight: 400;
+                    margin-left: 105px;
+                  "
+                  >AI 기반 클라우드 ERP 고도화</span
+                ></span
+              >
+            </div>
+          </div>
+          <!-- 2008 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2008.09</span>
+              <span class="timeline-desc">시스템 Ver 2.0 발표</span>
+            </div>
+          </div>
+          <!-- 2007 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2007.11</span>
+              <span class="timeline-desc"
+                >KOSYS 개발 완료 / 기업부설 연구소 및 ISO 인증</span
+              >
+            </div>
+          </div>
+          <!-- 2005.11 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2005.11</span>
+              <span class="timeline-desc">자본금 4억 증자</span>
+            </div>
+          </div>
+          <!-- 2005.05 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2005.05</span>
+              <span class="timeline-desc">코인비즈닷컴 서비스 개시</span>
+            </div>
+          </div>
+          <!-- 2004 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2004.11</span>
+              <span class="timeline-desc">KOSYS 베타 서비스</span>
+            </div>
+          </div>
+          <!-- 2003 -->
+          <div class="timeline-item timeline-highlight">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2003.10</span>
+              <span class="timeline-desc">주식회사 이모시스 법인 설립</span>
+            </div>
+          </div>
+          <!-- 2002 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <span class="timeline-date">2002.09</span>
+              <span class="timeline-desc"
+                >건축공사 실행원가관리 시스템 특허 출원</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

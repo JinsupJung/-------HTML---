@@ -1,0 +1,410 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 12 - Partner Ecosystem</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Design */
+      .bg-shape-left {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        background-color: #eff6ff; /* Blue 50 */
+        border-bottom-right-radius: 100%;
+        z-index: 0;
+      }
+
+      .bg-shape-right {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 400px;
+        height: 400px;
+        background-color: #f0fdf4; /* Green 50 */
+        border-top-left-radius: 100%;
+        z-index: 0;
+      }
+
+      /* Network Pattern (Simulated with SVG) */
+      .network-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* Header */
+      .header {
+        padding: 60px 0 30px;
+        text-align: center;
+        z-index: 10;
+      }
+      .sub-title {
+        color: #10b981; /* Emerald 500 */
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .main-title {
+        color: #1e293b; /* Slate 800 */
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .main-desc {
+        color: #64748b;
+        font-size: 18px;
+        margin-top: 15px;
+        font-weight: 400;
+      }
+
+      /* Content Grid */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 80px 40px;
+        z-index: 10;
+      }
+
+      .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 30px;
+        width: 100%;
+        max-width: 1100px;
+        height: 460px;
+      }
+
+      /* Card Style */
+      .partner-card {
+        background-color: white;
+        border-radius: 16px;
+        padding: 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .partner-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.08);
+        border-color: #bfdbfe;
+      }
+
+      /* Top Accent Line */
+      .card-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: #e2e8f0;
+        transition: background-color 0.3s ease;
+      }
+
+      .partner-card:hover .card-accent {
+        background-color: #3b82f6;
+      }
+
+      .partner-card:nth-child(4):hover .card-accent {
+        background-color: #10b981; /* Green for last card */
+      }
+
+      /* Icon Styling */
+      .icon-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background-color: #f1f5f9;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .partner-card:hover .icon-box {
+        background-color: #eff6ff;
+        color: #2563eb;
+      }
+
+      .partner-card:nth-child(4):hover .icon-box {
+        background-color: #ecfdf5;
+        color: #10b981;
+      }
+
+      /* Text Styling */
+      .card-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 12px 0;
+      }
+
+      .card-desc {
+        font-size: 16px;
+        color: #64748b;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Decorative Number */
+      .card-num {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #f1f5f9;
+        z-index: 0;
+        transition: color 0.3s ease;
+      }
+
+      .partner-card:hover .card-num {
+        color: #f8fafc;
+      }
+
+      /* Feature Tags */
+      .tag-container {
+        display: flex;
+        gap: 8px;
+        margin-top: 15px;
+      }
+
+      .tag {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background-color: #f8fafc;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+
+      .partner-card:hover .tag {
+        background-color: #e0f2fe;
+        color: #0284c7;
+      }
+
+      .partner-card:nth-child(4):hover .tag {
+        background-color: #d1fae5;
+        color: #059669;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Backgrounds -->
+      <div class="bg-shape-left"></div>
+      <div class="bg-shape-right"></div>
+      <!-- SVG Network Pattern -->
+      <svg class="network-pattern" height="100%" width="100%">
+        <defs>
+          <pattern
+            height="40"
+            id="grid"
+            patternunits="userSpaceOnUse"
+            width="40"
+          >
+            <circle cx="2" cy="2" fill="#cbd5e1" r="1.5"></circle>
+          </pattern>
+        </defs>
+        <rect fill="url(#grid)" height="100%" width="100%"></rect>
+        <!-- Connection Lines Decoration -->
+        <path
+          d="M 100 100 L 300 300"
+          fill="none"
+          opacity="0.2"
+          stroke="#94a3b8"
+          stroke-width="1"
+        ></path>
+        <path
+          d="M 900 200 L 1100 500"
+          fill="none"
+          opacity="0.2"
+          stroke="#94a3b8"
+          stroke-width="1"
+        ></path>
+        <path
+          d="M 200 600 L 500 400"
+          fill="none"
+          opacity="0.2"
+          stroke="#94a3b8"
+          stroke-width="1"
+        ></path>
+        <circle cx="100" cy="100" fill="#94a3b8" opacity="0.2" r="4"></circle>
+        <circle cx="300" cy="300" fill="#94a3b8" opacity="0.2" r="4"></circle>
+        <circle cx="900" cy="200" fill="#94a3b8" opacity="0.2" r="4"></circle>
+        <circle cx="1100" cy="500" fill="#94a3b8" opacity="0.2" r="4"></circle>
+      </svg>
+      <!-- Header -->
+      <div class="header">
+        <span class="sub-title">Partnership Ecosystem</span>
+        <h1 class="main-title">협력사와 함께 성장하는 생태계</h1>
+        <p class="main-desc">
+          연결과 공유를 통해 인테리어 산업의 새로운 가치를 창출합니다
+        </p>
+      </div>
+      <!-- Grid Content -->
+      <div class="content-wrapper">
+        <div class="grid-container">
+          <!-- Card 1 -->
+          <div class="partner-card">
+            <div class="card-accent"></div>
+            <div class="card-num">01</div>
+            <div class="icon-box">
+              <i class="fas fa-store"></i>
+            </div>
+            <h3 class="card-title">업체별 홍보 페이지 제공</h3>
+            <p class="card-desc">
+              협력업체 전용 '나의 회사' 페이지를 무료로 제공하여 기업 정보와
+              강점을 체계적으로 홍보할 수 있습니다.
+            </p>
+            <div class="tag-container">
+              <span class="tag">#기업홍보</span>
+              <span class="tag">#미니홈피</span>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="partner-card">
+            <div class="card-accent"></div>
+            <div class="card-num">02</div>
+            <div class="icon-box">
+              <i class="fas fa-images"></i>
+            </div>
+            <h3 class="card-title">포트폴리오 관리</h3>
+            <p class="card-desc">
+              주요 시공 사례와 포트폴리오를 디지털 자산화하여 관리하고 잠재
+              고객에게 효과적으로 제안합니다.
+            </p>
+            <div class="tag-container">
+              <span class="tag">#시공사례</span>
+              <span class="tag">#디지털자산</span>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="partner-card">
+            <div class="card-accent"></div>
+            <div class="card-num">03</div>
+            <div class="icon-box">
+              <i class="fas fa-share-nodes"></i>
+            </div>
+            <h3 class="card-title">자재 정보 공유</h3>
+            <p class="card-desc">
+              최신 자재 정보와 단가, 시공법 등을 실시간으로 공유하고
+              업데이트하여 시장 경쟁력을 확보합니다.
+            </p>
+            <div class="tag-container">
+              <span class="tag">#정보공유</span>
+              <span class="tag">#실시간단가</span>
+            </div>
+          </div>
+          <!-- Card 4 (Recruit) -->
+          <div class="partner-card">
+            <div
+              class="card-accent"
+              style="background-color: rgba(16, 185, 129, 0.3)"
+            ></div>
+            <div class="card-num">04</div>
+            <div class="icon-box">
+              <i class="fas fa-handshake-simple"></i>
+            </div>
+            <h3 class="card-title">전문 협력사 모집</h3>
+            <p class="card-desc">
+              단종 시공, 자재 납품, 서비스 등 다양한 분야의 전문 파트너를
+              모집하여 코인비즈 네트워크를 확장합니다.
+            </p>
+            <div class="tag-container">
+              <span class="tag">#단종시공</span>
+              <span class="tag">#자재납품</span>
+              <span class="tag">#파트너모집</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

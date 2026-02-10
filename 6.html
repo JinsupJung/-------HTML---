@@ -1,0 +1,426 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 6 - KOSYS System Overview</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Decorations */
+      .bg-deco {
+        position: absolute;
+        z-index: 0;
+        border-radius: 50%;
+      }
+      .bg-deco-1 {
+        top: -100px;
+        right: -50px;
+        width: 400px;
+        height: 400px;
+        background-color: #eff6ff;
+        opacity: 0.6;
+      }
+      .bg-deco-2 {
+        top: 150px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+        background-color: #f1f5f9;
+        opacity: 0.5;
+      }
+
+      /* Top Section: Header */
+      .top-section {
+        padding: 50px 80px 10px;
+        z-index: 10;
+        height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+      }
+      .main-title {
+        color: #1e293b;
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      /* Middle Section: 4 Goals */
+      .middle-section {
+        flex: 1;
+        padding: 0 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .goals-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 24px;
+        width: 100%;
+        height: 340px;
+      }
+
+      .goal-card {
+        background-color: white;
+        border-radius: 16px;
+        padding: 24px 30px;
+        display: flex;
+        align-items: flex-start;
+        gap: 24px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s ease;
+        border: 1px solid #f1f5f9;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .goal-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background-color: #cbd5e1;
+        transition: background-color 0.3s ease;
+      }
+
+      .goal-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        border-color: #e2e8f0;
+      }
+
+      .goal-card:hover::before {
+        background-color: #2563eb;
+      }
+
+      .goal-icon-box {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background-color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #64748b;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+
+      .goal-card:hover .goal-icon-box {
+        background-color: #eff6ff;
+        color: #2563eb;
+      }
+
+      .goal-content h3 {
+        margin: 0 0 8px 0;
+        font-size: 22px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      .goal-content p {
+        margin: 0;
+        font-size: 16px;
+        color: #64748b;
+        line-height: 1.5;
+        word-break: keep-all;
+      }
+
+      /* Bottom Section: Core Tech */
+      .bottom-section {
+        height: 160px;
+        background-color: #1e3a8a;
+        position: relative;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      .tech-label-wrapper {
+        position: absolute;
+        top: -18px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .tech-label {
+        background-color: #3b82f6;
+        color: white;
+        padding: 6px 24px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .tech-container {
+        width: 100%;
+        padding: 0 80px;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .tech-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: white;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .tech-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #93c5fd;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .tech-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tech-text h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+      }
+
+      .tech-text p {
+        margin: 0;
+        font-size: 14px;
+        color: #bfdbfe;
+        font-weight: 400;
+      }
+
+      .tech-divider {
+        width: 1px;
+        height: 60px;
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Unique styles for specific goals if needed */
+      .card-1:hover .goal-icon-box {
+        color: #2563eb;
+        background-color: #eff6ff;
+      }
+      .card-2:hover .goal-icon-box {
+        color: #0891b2;
+        background-color: #ecfeff;
+      }
+      .card-3:hover .goal-icon-box {
+        color: #059669;
+        background-color: #ecfdf5;
+      }
+      .card-4:hover .goal-icon-box {
+        color: #7c3aed;
+        background-color: #f5f3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Decorations -->
+      <div class="bg-deco bg-deco-1"></div>
+      <div class="bg-deco bg-deco-2"></div>
+      <!-- Top: Header -->
+      <div class="top-section">
+        <span class="sub-title">KOSYS SYSTEM OVERVIEW</span>
+        <h1 class="main-title">
+          데이터로 짓는 인테리어,<br />기술로 완성하는 투명경영
+        </h1>
+      </div>
+      <!-- Middle: 4 Goals Grid -->
+      <div class="middle-section">
+        <div class="goals-grid">
+          <!-- Goal 1 -->
+          <div class="goal-card card-1">
+            <div class="goal-icon-box">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="goal-content">
+              <h3>수익 극대화</h3>
+              <p>
+                실시간 원가 관리와 손실 방지를 통해<br />프로젝트 수익성을
+                획기적으로 개선합니다.
+              </p>
+            </div>
+          </div>
+          <!-- Goal 2 -->
+          <div class="goal-card card-2">
+            <div class="goal-icon-box">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="goal-content">
+              <h3>운영 효율성</h3>
+              <p>
+                복잡한 업무 프로세스를 표준화하고<br />자동화하여 업무 생산성을
+                높입니다.
+              </p>
+            </div>
+          </div>
+          <!-- Goal 3 -->
+          <div class="goal-card card-3">
+            <div class="goal-icon-box">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <div class="goal-content">
+              <h3>지속 가능성</h3>
+              <p>
+                데이터 기반의 경영 환경 구축으로<br />기업의 장기적인 성장
+                토대를 마련합니다.
+              </p>
+            </div>
+          </div>
+          <!-- Goal 4 -->
+          <div class="goal-card card-4">
+            <div class="goal-icon-box">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div class="goal-content">
+              <h3>고객 신뢰</h3>
+              <p>
+                투명한 공사 관리와 정확한 정산으로<br />고객사와의 신뢰 관계를
+                강화합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom: Core Technologies -->
+      <div class="bottom-section">
+        <div class="tech-label-wrapper">
+          <span class="tech-label">CORE TECHNOLOGY</span>
+        </div>
+        <div class="tech-container">
+          <!-- Tech 1 -->
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-cloud"></i>
+            </div>
+            <div class="tech-text">
+              <h4>SaaS &amp; Cloud</h4>
+              <p>언제 어디서나 접속 가능한<br />클라우드 기반 시스템</p>
+            </div>
+          </div>
+          <div class="tech-divider"></div>
+          <!-- Tech 2 -->
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-mobile-screen-button"></i>
+            </div>
+            <div class="tech-text">
+              <h4>Mobile First</h4>
+              <p>현장 업무에 최적화된<br />모바일 중심 설계</p>
+            </div>
+          </div>
+          <div class="tech-divider"></div>
+          <!-- Tech 3 -->
+          <div class="tech-item">
+            <div class="tech-icon">
+              <i class="fas fa-plug-circle-check"></i>
+            </div>
+            <div class="tech-text">
+              <h4>재무회계 API 연동</h4>
+              <p>더존/이카운트 등 회계 시스템과<br />유연한 데이터 연동</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

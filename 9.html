@@ -1,0 +1,361 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 9 - Estimation Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Decorations */
+      .bg-circle-1 {
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background-color: #eff6ff; /* Blue 50 */
+        z-index: 0;
+      }
+      .bg-circle-2 {
+        position: absolute;
+        bottom: -50px;
+        left: -50px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background-color: #f1f5f9; /* Slate 100 */
+        z-index: 0;
+      }
+
+      /* Grid Pattern Overlay */
+      .bg-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.3;
+        z-index: 0;
+      }
+
+      /* Header */
+      .header {
+        padding: 50px 80px 20px;
+        z-index: 10;
+        text-align: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        color: #1e3a8a;
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      /* Main Content Wrapper */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        padding: 20px 80px 60px;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      /* Checklist Grid */
+      .checklist-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 30px;
+        width: 100%;
+        max-width: 1100px;
+        height: 420px;
+      }
+
+      /* Feature Card */
+      .feature-card {
+        background-color: white;
+        border-radius: 16px;
+        padding: 30px;
+        display: flex;
+        align-items: flex-start;
+        gap: 25px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(37, 99, 235, 0.1);
+        border-color: #bfdbfe;
+      }
+
+      /* Accent bar on left */
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+      }
+
+      .feature-card:hover::before {
+        background-color: #3b82f6;
+      }
+
+      /* Icon Area */
+      .icon-container {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .main-icon-box {
+        width: 64px;
+        height: 64px;
+        background-color: #f8fafc;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #64748b;
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover .main-icon-box {
+        background-color: #eff6ff;
+        color: #2563eb;
+      }
+
+      /* Check Badge */
+      .check-badge {
+        position: absolute;
+        bottom: -6px;
+        right: -6px;
+        width: 24px;
+        height: 24px;
+        background-color: #10b981; /* Green-500 */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 12px;
+        border: 3px solid white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Text Content */
+      .text-content {
+        flex: 1;
+      }
+
+      .card-title {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 16px;
+        color: #64748b;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+
+      /* Decorative Checkmarks in background */
+      .bg-check {
+        position: absolute;
+        color: #e2e8f0;
+        opacity: 0.4;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-grid"></div>
+      <div class="bg-circle-1"></div>
+      <div class="bg-circle-2"></div>
+      <!-- Decorative Icons -->
+      <i
+        class="fas fa-check bg-check"
+        style="
+          font-size: 120px;
+          top: 150px;
+          left: 80px;
+          transform: rotate(-15deg);
+        "
+      ></i>
+      <i
+        class="fas fa-file-invoice bg-check"
+        style="
+          font-size: 100px;
+          bottom: 80px;
+          right: 80px;
+          transform: rotate(15deg);
+        "
+      ></i>
+      <!-- Header -->
+      <div class="header">
+        <p class="sub-title">견적관리 기능</p>
+        <h1 class="main-title">정확하고 빠른 견적 시스템</h1>
+      </div>
+      <!-- Main Content -->
+      <div class="content-wrapper">
+        <div class="checklist-grid">
+          <!-- Item 1: Structure -->
+          <div class="feature-card">
+            <div class="icon-container">
+              <div class="main-icon-box">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="text-content">
+              <h3 class="card-title">공종/부위 중심 견적 구조</h3>
+              <p class="card-desc">
+                현장 상황에 맞춰 공종별, 시공 부위별로 유연하게 견적을
+                구조화하여 체계적인 관리가 가능합니다.
+              </p>
+            </div>
+          </div>
+          <!-- Item 2: Format Support -->
+          <div class="feature-card">
+            <div class="icon-container">
+              <div class="main-icon-box">
+                <i class="fas fa-table-list"></i>
+              </div>
+              <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="text-content">
+              <h3 class="card-title">일위대가 형식 지원</h3>
+              <p class="card-desc">
+                표준 일위대가 형식을 완벽하게 지원하여, 자재비와 노무비의 상세
+                산출 근거를 명확하게 제시합니다.
+              </p>
+            </div>
+          </div>
+          <!-- Item 3: Reusability -->
+          <div class="feature-card">
+            <div class="icon-container">
+              <div class="main-icon-box">
+                <i class="fas fa-clone"></i>
+              </div>
+              <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="text-content">
+              <h3 class="card-title">이전 견적 참조 및 재사용</h3>
+              <p class="card-desc">
+                유사한 프로젝트의 이전 견적 데이터를 불러와 수정/활용함으로써
+                견적 작성 시간을 획기적으로 단축합니다.
+              </p>
+            </div>
+          </div>
+          <!-- Item 4: Automation -->
+          <div class="feature-card">
+            <div class="icon-container">
+              <div class="main-icon-box">
+                <i class="fas fa-calculator"></i>
+              </div>
+              <div class="check-badge"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="text-content">
+              <h3 class="card-title">자동 계산 및 집계</h3>
+              <p class="card-desc">
+                수량과 단가 입력 시 합계 금액이 실시간으로 자동 계산되며, 상위
+                단계로의 집계 오류를 원천 차단합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

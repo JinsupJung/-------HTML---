@@ -1,0 +1,638 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 11 - Mobile Features</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Elements */
+      .bg-circle-1 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        background-color: #eff6ff;
+        border-radius: 50%;
+        z-index: 0;
+        border: 1px solid #dbeafe;
+      }
+      .bg-circle-2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 800px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 50%;
+        z-index: 0;
+        opacity: 0.5;
+      }
+      .bg-dots {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#e2e8f0 2px, transparent 2px);
+        background-size: 40px 40px;
+        opacity: 0.4;
+        z-index: 0;
+      }
+
+      /* Header */
+      .header {
+        text-align: center;
+        padding-top: 40px;
+        z-index: 10;
+        position: relative;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .main-title {
+        color: #1e293b;
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      /* Content Layout */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 60px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .features-left,
+      .features-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        height: 100%;
+        justify-content: center;
+      }
+
+      .features-left {
+        align-items: flex-end;
+        text-align: right;
+        padding-right: 40px;
+      }
+
+      .features-right {
+        align-items: flex-start;
+        text-align: left;
+        padding-left: 40px;
+      }
+
+      /* Feature Item */
+      .feature-item {
+        max-width: 320px;
+        transition: transform 0.3s ease;
+      }
+      .feature-item:hover {
+        transform: translateY(-5px);
+      }
+
+      .icon-wrapper {
+        display: inline-flex;
+        width: 60px;
+        height: 60px;
+        background-color: white;
+        border-radius: 16px;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #2563eb;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+        margin-bottom: 16px;
+        border: 1px solid #eff6ff;
+      }
+
+      .f-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px 0;
+      }
+
+      .f-desc {
+        font-size: 15px;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.6;
+      }
+
+      /* Phone Mockup */
+      .phone-container {
+        width: 300px;
+        height: 580px;
+        background-color: #1e293b; /* Dark Frame */
+        border-radius: 40px;
+        padding: 12px;
+        box-shadow: 0 20px 50px rgba(30, 41, 59, 0.3);
+        position: relative;
+        flex-shrink: 0;
+        margin-top: 20px;
+        border: 4px solid #334155;
+      }
+
+      /* Phone Screen */
+      .phone-screen {
+        background-color: #f8fafc;
+        width: 100%;
+        height: 100%;
+        border-radius: 30px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Phone Notch */
+      .notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 25px;
+        background-color: #1e293b;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+        z-index: 20;
+      }
+
+      /* App UI: Header */
+      .app-header {
+        background-color: #2563eb;
+        padding: 40px 20px 20px;
+        color: white;
+      }
+      .app-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 32px;
+        height: 32px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+      }
+      .app-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      /* App UI: Dashboard */
+      .app-content {
+        padding: 20px;
+        flex: 1;
+        overflow: hidden;
+        background-color: #f1f5f9;
+      }
+
+      .summary-card {
+        background-color: white;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+      }
+      .sum-item {
+        text-align: center;
+      }
+      .sum-val {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        display: block;
+      }
+      .sum-lbl {
+        font-size: 10px;
+        color: #64748b;
+      }
+
+      .action-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .action-btn {
+        background-color: white;
+        border-radius: 12px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .ab-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 16px;
+      }
+      .ab-text {
+        font-size: 12px;
+        font-weight: 500;
+        color: #334155;
+      }
+
+      /* Colors for buttons */
+      .bg-blue {
+        background-color: #3b82f6;
+      }
+      .bg-green {
+        background-color: #10b981;
+      }
+      .bg-orange {
+        background-color: #f59e0b;
+      }
+      .bg-purple {
+        background-color: #8b5cf6;
+      }
+
+      .list-section h4 {
+        font-size: 13px;
+        color: #64748b;
+        margin: 0 0 10px 0;
+        font-weight: 600;
+      }
+      .list-item {
+        background-color: white;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+      }
+      .li-img {
+        width: 36px;
+        height: 36px;
+        background-color: #e2e8f0;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+      .li-content {
+        flex: 1;
+      }
+      .li-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0;
+      }
+      .li-sub {
+        font-size: 10px;
+        color: #94a3b8;
+        margin: 0;
+      }
+      .li-status {
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background-color: #dbeafe;
+        color: #2563eb;
+        font-weight: 500;
+      }
+
+      /* App UI: Bottom Nav */
+      .app-nav {
+        height: 60px;
+        background-color: white;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: #94a3b8;
+      }
+      .nav-item.active {
+        color: #2563eb;
+      }
+      .nav-icon {
+        font-size: 18px;
+      }
+      .nav-text {
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      /* Floating elements decorating the phone */
+      .float-badge {
+        position: absolute;
+        background-color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 30;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1e293b;
+        border: 1px solid #e2e8f0;
+      }
+      .fb-icon {
+        color: #10b981;
+      }
+
+      .fb-1 {
+        top: 120px;
+        right: -40px;
+      }
+      .fb-2 {
+        bottom: 180px;
+        left: -40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-dots"></div>
+      <div class="bg-circle-1"></div>
+      <div class="bg-circle-2"></div>
+      <!-- Header -->
+      <div class="header">
+        <span class="sub-title">Mobile First Strategy</span>
+        <h1 class="main-title">현장에서 바로, 모바일로 완성</h1>
+      </div>
+      <!-- Main Content -->
+      <div class="content-wrapper">
+        <!-- Left Features -->
+        <div class="features-left">
+          <!-- Feature 1 -->
+          <div class="feature-item">
+            <div class="icon-wrapper">
+              <i class="fas fa-camera"></i>
+            </div>
+            <h3 class="f-title">영수증 촬영 자동 전표</h3>
+            <p class="f-desc">
+              현장에서 사용한 영수증을 촬영하면<br />
+              OCR 기술로 전표가 자동 생성되어<br />
+              본사로 즉시 전송됩니다.
+            </p>
+          </div>
+          <!-- Feature 2 -->
+          <div class="feature-item">
+            <div class="icon-wrapper">
+              <i class="fas fa-file-shield"></i>
+            </div>
+            <h3 class="f-title">안전점검 일지 작성</h3>
+            <p class="f-desc">
+              중대재해처벌법 대응을 위한<br />
+              안전점검 체크리스트를 모바일로<br />
+              작성하고 서명을 관리합니다.
+            </p>
+          </div>
+        </div>
+        <!-- Center Phone Mockup -->
+        <div class="phone-container">
+          <div class="notch"></div>
+          <!-- Floating Badges -->
+          <div class="float-badge fb-1">
+            <i class="fas fa-check-circle fb-icon"></i>
+            <span>결재 승인 완료</span>
+          </div>
+          <div class="float-badge fb-2">
+            <i class="fas fa-cloud-upload-alt text-blue-500"></i>
+            <span>실시간 동기화</span>
+          </div>
+          <div class="phone-screen">
+            <!-- App Header -->
+            <div class="app-header">
+              <div class="app-top-row">
+                <div class="user-profile">
+                  <div class="avatar"><i class="fas fa-user"></i></div>
+                  <span class="text-sm font-medium">강남 현장소장</span>
+                </div>
+                <i class="fas fa-bell"></i>
+              </div>
+              <h2 class="app-title">현장 대시보드</h2>
+              <p class="text-xs text-blue-100 mt-1">2026년 2월 9일 (월)</p>
+            </div>
+            <!-- App Content -->
+            <div class="app-content">
+              <!-- Summary -->
+              <div class="summary-card">
+                <div class="sum-item">
+                  <span class="sum-val text-blue-600">3</span>
+                  <span class="sum-lbl">진행현장</span>
+                </div>
+                <div class="sum-item">
+                  <span class="sum-val text-red-500">2</span>
+                  <span class="sum-lbl">결재요청</span>
+                </div>
+                <div class="sum-item">
+                  <span class="sum-val text-gray-700">95%</span>
+                  <span class="sum-lbl">공정률</span>
+                </div>
+              </div>
+              <!-- Action Grid -->
+              <div class="action-grid">
+                <div class="action-btn">
+                  <div class="ab-icon bg-blue">
+                    <i class="fas fa-camera"></i>
+                  </div>
+                  <span class="ab-text">영수증 촬영</span>
+                </div>
+                <div class="action-btn">
+                  <div class="ab-icon bg-green">
+                    <i class="fas fa-hard-hat"></i>
+                  </div>
+                  <span class="ab-text">안전 점검</span>
+                </div>
+                <div class="action-btn">
+                  <div class="ab-icon bg-orange">
+                    <i class="fas fa-clipboard-list"></i>
+                  </div>
+                  <span class="ab-text">공사 일보</span>
+                </div>
+                <div class="action-btn">
+                  <div class="ab-icon bg-purple">
+                    <i class="fas fa-won-sign"></i>
+                  </div>
+                  <span class="ab-text">자금 요청</span>
+                </div>
+              </div>
+              <!-- Recent List -->
+              <div class="list-section">
+                <h4>최근 활동</h4>
+                <div class="list-item">
+                  <div class="li-img"><i class="fas fa-receipt"></i></div>
+                  <div class="li-content">
+                    <p class="li-title">자재 구입 (철물)</p>
+                    <p class="li-sub">145,000원</p>
+                  </div>
+                  <span class="li-status">승인</span>
+                </div>
+                <div class="list-item">
+                  <div class="li-img"><i class="fas fa-image"></i></div>
+                  <div class="li-content">
+                    <p class="li-title">현장 사진 업로드</p>
+                    <p class="li-sub">도곡동 현장 A구역</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Bottom Nav -->
+            <div class="app-nav">
+              <div class="nav-item active">
+                <i class="fas fa-home nav-icon"></i>
+                <span class="nav-text">홈</span>
+              </div>
+              <div class="nav-item">
+                <i class="fas fa-briefcase nav-icon"></i>
+                <span class="nav-text">현장</span>
+              </div>
+              <div class="nav-item">
+                <i class="fas fa-comment-dots nav-icon"></i>
+                <span class="nav-text">소통</span>
+              </div>
+              <div class="nav-item">
+                <i class="fas fa-bars nav-icon"></i>
+                <span class="nav-text">메뉴</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Features -->
+        <div class="features-right">
+          <!-- Feature 3 -->
+          <div class="feature-item">
+            <div class="icon-wrapper">
+              <i class="fas fa-images"></i>
+            </div>
+            <h3 class="f-title">공사일보 및 사진 첨부</h3>
+            <p class="f-desc">
+              현장 작업 내용과 진행 상황을<br />
+              사진과 함께 기록하여<br />
+              생생한 현장 정보를 공유합니다.
+            </p>
+          </div>
+          <!-- Feature 4 -->
+          <div class="feature-item">
+            <div class="icon-wrapper">
+              <i class="fas fa-mobile-screen-button"></i>
+            </div>
+            <h3 class="f-title">실시간 현황 확인</h3>
+            <p class="f-desc">
+              결재 승인, 자금 지급 현황 등<br />
+              주요 업무 진행 상태를<br />
+              실시간 푸시 알림으로 확인합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

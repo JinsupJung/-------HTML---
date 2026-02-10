@@ -1,0 +1,377 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 7 - Process Flow</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        background-color: #1e3a8a;
+        display: flex;
+        flex-direction: column;
+        color: white;
+
+        /* (선택사항) 그림자 효과를 주면 더 발표 자료 느낌이 납니다 */
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border-radius: 8px; /* 모서리를 살짝 굴리면 더 부드러워 보입니다 */
+      }
+
+      /* Background Pattern */
+      .bg-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 400px;
+        background-color: #f1f5f9;
+        z-index: 0;
+        border-bottom-left-radius: 50% 100px;
+        border-bottom-right-radius: 50% 100px;
+      }
+
+      /* Header */
+      .header {
+        padding: 50px 80px 20px;
+        z-index: 10;
+        text-align: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        color: #1e3a8a;
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      /* Process Flow Container */
+      .process-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 40px;
+        z-index: 10;
+        position: relative;
+        margin-top: -20px;
+      }
+
+      .process-track {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1150px;
+        position: relative;
+      }
+
+      /* Connecting Line */
+      .track-line {
+        position: absolute;
+        top: 50%;
+        left: 60px;
+        right: 60px;
+        height: 4px;
+        background-color: #e2e8f0;
+        transform: translateY(-50%);
+        z-index: 0;
+      }
+
+      .track-line-active {
+        position: absolute;
+        top: 50%;
+        left: 60px;
+        width: 0; /* Animated width could go here */
+        height: 4px;
+        background-color: #3b82f6;
+        transform: translateY(-50%);
+        z-index: 1;
+        /* Static for print/export: make it half-way or full */
+        width: 90%;
+        opacity: 0.3;
+      }
+
+      /* Step Card */
+      .step-card {
+        width: 160px;
+        height: 220px;
+        background-color: white;
+        border-radius: 16px;
+        padding: 20px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        position: relative;
+        z-index: 2;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        border: 2px solid white;
+      }
+
+      .step-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 30px rgba(37, 99, 235, 0.15);
+        border-color: #bfdbfe;
+      }
+
+      .step-number {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 30px;
+        height: 30px;
+        background-color: #1e3a8a;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+        border: 3px solid #f8fafc; /* Matches slide bg */
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background-color: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        margin-bottom: 15px;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .step-card:hover .step-icon-box {
+        background-color: #2563eb;
+        color: white;
+      }
+
+      .step-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+
+      .step-desc {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.4;
+      }
+
+      /* Arrows between cards */
+      .step-arrow {
+        color: #94a3b8;
+        font-size: 18px;
+        position: absolute;
+        right: -25px; /* Adjust based on spacing */
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 0;
+        display: none; /* Hidden because we use line, or show if prefer arrows */
+      }
+
+      /* Bottom Description */
+      .bottom-desc {
+        background-color: #ffffff;
+        border-radius: 50px;
+        padding: 15px 40px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 50px;
+        z-index: 10;
+        align-self: center;
+        border: 1px solid #e2e8f0;
+      }
+
+      .info-icon {
+        color: #3b82f6;
+        font-size: 20px;
+      }
+
+      .info-text {
+        color: #475569;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      /* Animation Delays for entrance (optional concept, static here) */
+      .step-card:nth-child(1) {
+        border-top: 4px solid #3b82f6;
+      }
+      .step-card:nth-child(2) {
+        border-top: 4px solid #3b82f6;
+      }
+      .step-card:nth-child(3) {
+        border-top: 4px solid #3b82f6;
+      }
+      .step-card:nth-child(4) {
+        border-top: 4px solid #10b981;
+      } /* Green for execution/after */
+      .step-card:nth-child(5) {
+        border-top: 4px solid #f59e0b;
+      } /* Orange for money */
+      .step-card:nth-child(6) {
+        border-top: 4px solid #8b5cf6;
+      } /* Purple for analysis */
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background -->
+      <div class="bg-pattern"></div>
+      <!-- Header -->
+      <div class="header">
+        <p class="sub-title">통합 관리 프로세스</p>
+        <h1 class="main-title">One-Stop Interior Process System</h1>
+      </div>
+      <!-- Process Flow -->
+      <div class="process-wrapper">
+        <div class="process-track">
+          <!-- Connecting Line -->
+          <div class="track-line"></div>
+          <div class="track-line-active"></div>
+          <!-- Step 1: 협력업체 관리 -->
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon-box">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3 class="step-title">협력업체<br />관리</h3>
+            <p class="step-desc">파트너 등록<br />평가 및 등급</p>
+          </div>
+          <!-- Step 2: 수주관리 -->
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon-box">
+              <i class="fas fa-file-signature"></i>
+            </div>
+            <h3 class="step-title">수주관리</h3>
+            <p class="step-desc">견적 작성<br />계약 체결</p>
+          </div>
+          <!-- Step 3: 공종/품질관리 -->
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon-box">
+              <i class="fas fa-hard-hat"></i>
+            </div>
+            <h3 class="step-title">공종/품질<br />관리</h3>
+            <p class="step-desc">시공 계획<br />현장 관리</p>
+          </div>
+          <!-- Step 4: 사후관리 -->
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <div class="step-icon-box">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3 class="step-title">사후관리</h3>
+            <p class="step-desc">A/S 접수<br />하자 보수</p>
+          </div>
+          <!-- Step 5: 지출/매출관리 -->
+          <div class="step-card">
+            <div class="step-number">05</div>
+            <div class="step-icon-box">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h3 class="step-title">지출/매출<br />관리</h3>
+            <p class="step-desc">기성 청구<br />세금계산서</p>
+          </div>
+          <!-- Step 6: 성과분석 -->
+          <div class="step-card">
+            <div class="step-number">06</div>
+            <div class="step-icon-box">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+            <h3 class="step-title">성과분석</h3>
+            <p class="step-desc">손익 분석<br />경영 리포트</p>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom Note -->
+      <div class="bottom-desc">
+        <i class="fas fa-info-circle info-icon"></i>
+        <p class="info-text">
+          영업 단계부터 최종 수금 및 분석까지 전 과정을 하나의 흐름으로
+          표준화하고 데이터로 연결합니다.
+        </p>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

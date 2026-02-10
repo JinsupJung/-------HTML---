@@ -1,0 +1,279 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 3 - Key Points</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Deco */
+      .bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        background-color: #e0e7ff;
+        opacity: 0.5;
+        z-index: 0;
+      }
+      .circle-1 {
+        top: -100px;
+        right: -50px;
+        width: 400px;
+        height: 400px;
+      }
+      .circle-2 {
+        bottom: -150px;
+        left: -50px;
+        width: 500px;
+        height: 500px;
+        background-color: #eff6ff;
+      }
+
+      /* Header */
+      .header {
+        padding: 60px 80px 40px;
+        z-index: 10;
+        text-align: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        color: #1e3a8a;
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0;
+      }
+      .title-underline {
+        width: 60px;
+        height: 4px;
+        background-color: #2563eb;
+        margin: 20px auto 0;
+        border-radius: 2px;
+      }
+
+      /* Content Area */
+      .content-area {
+        flex: 1;
+        padding: 20px 80px 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        z-index: 10;
+      }
+
+      /* Card Styles */
+      .feature-card {
+        background-color: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        width: 340px;
+        height: 420px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        transition: transform 0.3s ease;
+        border: 1px solid #f1f5f9;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+        border-color: #bfdbfe;
+      }
+
+      .icon-wrapper {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: #eff6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        color: #2563eb;
+        font-size: 40px;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .card-number {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #f1f5f9;
+        line-height: 1;
+      }
+
+      .card-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 20px;
+        line-height: 1.3;
+      }
+
+      .card-desc {
+        font-size: 16px;
+        color: #64748b;
+        line-height: 1.6;
+        font-weight: 400;
+        word-break: keep-all;
+      }
+
+      .highlight-bar {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 4px;
+        background-color: #2563eb;
+        transition: width 0.3s ease;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .feature-card:hover .highlight-bar {
+        width: 60%;
+      }
+
+      .feature-card:hover .icon-wrapper {
+        background-color: #2563eb;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Decorations -->
+      <div class="bg-circle circle-1"></div>
+      <div class="bg-circle circle-2"></div>
+      <!-- Header -->
+      <div class="header">
+        <p class="sub-title">업무관점 Key Point</p>
+        <h1 class="main-title">현장 중심의 실시간 관리</h1>
+        <div class="title-underline"></div>
+      </div>
+      <!-- Content -->
+      <div class="content-area">
+        <!-- Card 1 -->
+        <div class="feature-card">
+          <div class="card-number">01</div>
+          <div class="icon-wrapper">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="card-title">현장 소장 중심 설계</h3>
+          <p class="card-desc">
+            복잡한 입력 없이 스마트폰으로<br />
+            영수증을 찍기만 하면,<br />
+            즉시 본사 원가 전표로 생성되어<br />
+            실시간 반영됩니다.
+          </p>
+          <div class="highlight-bar"></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="feature-card">
+          <div class="card-number">02</div>
+          <div class="icon-wrapper">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <h3 class="card-title">리얼타임 손익 분석</h3>
+          <p class="card-desc">
+            자재비, 노무비, 외주비 등<br />
+            모든 비용 요소가 발생 즉시 집계되어<br />
+            프로젝트별 손익 현황을<br />
+            실시간으로 분석합니다.
+          </p>
+          <div class="highlight-bar"></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="feature-card">
+          <div class="card-number">03</div>
+          <div class="icon-wrapper">
+            <i class="fas fa-hard-hat"></i>
+          </div>
+          <h3 class="card-title">중대재해처벌법 대응</h3>
+          <p class="card-desc">
+            별도의 복잡한 안전 관리 앱 없이<br />
+            기존 시스템 내에서<br />
+            모바일 안전점검 일지를 기록하여<br />
+            법적 리스크를 관리합니다.
+          </p>
+          <div class="highlight-bar"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

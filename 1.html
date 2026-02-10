@@ -1,0 +1,271 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 1</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        background-color: #1e3a8a;
+        display: flex;
+        flex-direction: column;
+        color: white;
+
+        /* (선택사항) 그림자 효과를 주면 더 발표 자료 느낌이 납니다 */
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        border-radius: 8px; /* 모서리를 살짝 굴리면 더 부드러워 보입니다 */
+      }
+
+      /* Decorative Background Elements */
+      .bg-shape-1 {
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 600px;
+        height: 600px;
+        background-color: #1d4ed8; /* Lighter blue */
+        border-radius: 50%;
+        opacity: 0.2;
+        z-index: 0;
+      }
+
+      .bg-shape-2 {
+        position: absolute;
+        bottom: -150px;
+        left: -100px;
+        width: 500px;
+        height: 500px;
+        background-color: #2563eb; /* Even lighter blue */
+        border-radius: 50%;
+        opacity: 0.15;
+        z-index: 0;
+      }
+
+      .bg-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: 0;
+      }
+
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        padding: 0 80px;
+        text-align: center;
+      }
+
+      .logo-area {
+        position: absolute;
+        top: 40px;
+        left: 60px;
+        font-weight: 900;
+        font-size: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 20;
+        opacity: 0.9;
+      }
+
+      .main-title {
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1.1;
+        margin-bottom: 20px;
+        letter-spacing: -1px;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .sub-title {
+        font-size: 28px;
+        font-weight: 500;
+        color: #bfdbfe;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        display: inline-block;
+        padding: 8px 20px;
+        border: 1px solid rgba(191, 219, 254, 0.3);
+        border-radius: 50px;
+        background-color: rgba(30, 58, 138, 0.5);
+      }
+
+      .catchphrase {
+        font-size: 32px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 30px;
+        line-height: 1.4;
+      }
+
+      .highlight-text {
+        color: #60a5fa;
+        position: relative;
+        display: inline-block;
+      }
+
+      .core-message {
+        font-size: 18px;
+        font-weight: 300;
+        color: #e0e7ff;
+        max-width: 800px;
+        line-height: 1.6;
+        margin-bottom: 60px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .footer-info {
+        position: absolute;
+        bottom: 40px;
+        width: 100%;
+        text-align: center;
+        font-size: 16px;
+        color: #93c5fd;
+        z-index: 20;
+        letter-spacing: 0.5px;
+      }
+
+      .floating-icon {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.05);
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-shape-1"></div>
+      <div class="bg-shape-2"></div>
+      <!-- Simple grid pattern simulating "technical blueprint" feel -->
+      <div class="bg-grid"></div>
+      <!-- Floating Icons for Atmosphere -->
+      <div class="floating-icon" style="top: 15%; left: 10%; font-size: 80px">
+        <i class="fas fa-network-wired"></i>
+      </div>
+      <div
+        class="floating-icon"
+        style="bottom: 20%; right: 15%; font-size: 100px"
+      >
+        <i class="fas fa-layer-group"></i>
+      </div>
+      <div class="floating-icon" style="top: 25%; right: 25%; font-size: 60px">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <!-- Logo Area -->
+      <div class="logo-area">
+        <div
+          style="
+            background: white;
+            color: #1e3a8a;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <i class="fas fa-cube"></i>
+        </div>
+        <p>KOINBIZ</p>
+      </div>
+      <!-- Main Content -->
+      <div class="content-wrapper">
+        <p class="sub-title">실무기반 인테리어 에코시스템</p>
+        <h1 class="main-title">
+          인테리어공사<br />
+          통합관리시스템
+        </h1>
+        <p class="catchphrase">
+          2026년 코인비즈와 함께 귀사의 관리 수준을<br />
+          <span class="highlight-text">'기술'</span>에서
+          <span class="highlight-text">'예술'</span>의 단계로
+        </p>
+        <div class="core-message">
+          <p>
+            코인비즈는 단순한 소프트웨어가 아닙니다.<br />
+            대한민국 인테리어 업계의 표준을 만들어온 이모시스의 실무 DNA를
+            시스템화한 것입니다.
+          </p>
+        </div>
+      </div>
+      <!-- Footer -->
+      <div class="footer-info">
+        <p>
+          <i class="fas fa-globe me-2"></i> www.koinbiz.com
+          <span class="mx-3">|</span> erp.koinbiz.com
+        </p>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,428 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 8 - Real-time Cost Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Shapes */
+      .bg-shape-1 {
+        position: absolute;
+        top: -150px;
+        left: -100px;
+        width: 600px;
+        height: 600px;
+        background-color: #eff6ff; /* Blue 50 */
+        border-radius: 50%;
+        z-index: 0;
+      }
+      .bg-shape-2 {
+        position: absolute;
+        bottom: -200px;
+        right: -100px;
+        width: 700px;
+        height: 700px;
+        background-color: #f0f9ff; /* Sky 50 */
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      /* Header */
+      .header {
+        padding: 50px 80px 20px;
+        z-index: 10;
+        text-align: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        color: #1e3a8a;
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      /* Timeline Container */
+      .timeline-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 60px;
+        z-index: 10;
+        position: relative;
+        margin-top: -30px;
+      }
+
+      /* Timeline Bar */
+      .timeline-bar-bg {
+        position: absolute;
+        top: 45%;
+        left: 100px;
+        right: 100px;
+        height: 8px;
+        background-color: #e2e8f0;
+        border-radius: 4px;
+        z-index: 0;
+      }
+
+      .timeline-bar-progress {
+        position: absolute;
+        top: 45%;
+        left: 100px;
+        width: 85%; /* Indicate progress */
+        height: 8px;
+        background-color: #3b82f6;
+        border-radius: 4px;
+        z-index: 0;
+        opacity: 0.3;
+      }
+
+      /* Steps Layout */
+      .steps-container {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 1100px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .step-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        width: 140px;
+        transition: transform 0.3s ease;
+      }
+
+      .step-item:hover {
+        transform: translateY(-10px);
+      }
+
+      /* Step Node (Circle) */
+      .step-node {
+        width: 60px;
+        height: 60px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 4px solid #3b82f6;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        font-size: 24px;
+        color: #2563eb;
+        z-index: 2;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .step-item:hover .step-node {
+        background-color: #2563eb;
+        color: white;
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+      }
+
+      .step-number {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        width: 24px;
+        height: 24px;
+        background-color: #1e3a8a;
+        color: white;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+      }
+
+      /* Step Content Card */
+      .step-card {
+        background-color: white;
+        padding: 15px 10px;
+        border-radius: 12px;
+        text-align: center;
+        width: 100%;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f5f9;
+      }
+
+      .step-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 4px;
+      }
+
+      .step-eng {
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      /* Bottom Emphasis Box */
+      .bottom-box {
+        margin-top: 60px;
+        background-color: #ffffff;
+        border-radius: 16px;
+        padding: 24px 40px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        box-shadow: 0 10px 30px rgba(30, 58, 138, 0.08);
+        max-width: 900px;
+        width: 100%;
+        border-left: 6px solid #2563eb;
+        position: relative;
+        z-index: 10;
+      }
+
+      .chart-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        background-color: #eff6ff;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2563eb;
+        font-size: 30px;
+        flex-shrink: 0;
+      }
+
+      .box-content h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 6px 0;
+      }
+
+      .box-content p {
+        font-size: 16px;
+        color: #64748b;
+        margin: 0;
+        line-height: 1.4;
+      }
+
+      /* Color Variations for Steps */
+      .step-1 .step-node {
+        border-color: #93c5fd;
+        color: #3b82f6;
+      } /* Lightest */
+      .step-2 .step-node {
+        border-color: #60a5fa;
+        color: #2563eb;
+      }
+      .step-3 .step-node {
+        border-color: #3b82f6;
+        color: #1d4ed8;
+      }
+      .step-4 .step-node {
+        border-color: #2563eb;
+        color: #1e40af;
+      }
+      .step-5 .step-node {
+        border-color: #1d4ed8;
+        color: #1e3a8a;
+      }
+      .step-6 .step-node {
+        border-color: #1e3a8a;
+        color: #172554;
+      } /* Darkest */
+
+      .step-item:hover .step-node {
+        border-color: transparent;
+      } /* Reset border on hover */
+
+      /* Arrow connectors (Optional detail) */
+      .arrow-connector {
+        position: absolute;
+        top: 26px; /* Center of node */
+        right: -50%;
+        width: 40px;
+        height: 2px;
+        background-color: #cbd5e1;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-shape-1"></div>
+      <div class="bg-shape-2"></div>
+      <!-- Header -->
+      <div class="header">
+        <p class="sub-title">실시간 원가관리</p>
+        <h1 class="main-title">6단계 실시간 원가 관리 시스템</h1>
+      </div>
+      <!-- Content Area -->
+      <div class="timeline-wrapper">
+        <!-- Timeline Background Line -->
+        <div class="timeline-bar-bg"></div>
+        <div class="timeline-bar-progress"></div>
+        <!-- Steps Container -->
+        <div class="steps-container">
+          <!-- Step 1 -->
+          <div class="step-item step-1">
+            <div class="step-node">
+              <i class="fas fa-calculator"></i>
+              <div class="step-number">1</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">견적</h3>
+              <p class="step-eng">Estimation</p>
+            </div>
+          </div>
+          <!-- Step 2 -->
+          <div class="step-item step-2">
+            <div class="step-node">
+              <i class="fas fa-chart-line"></i>
+              <div class="step-number">2</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">예상공사비</h3>
+              <p class="step-eng">Expected Cost</p>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div class="step-item step-3">
+            <div class="step-node">
+              <i class="fas fa-file-invoice-dollar"></i>
+              <div class="step-number">3</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">업체견적</h3>
+              <p class="step-eng">Subcon Quote</p>
+            </div>
+          </div>
+          <!-- Step 4 -->
+          <div class="step-item step-4">
+            <div class="step-node">
+              <i class="fas fa-sliders"></i>
+              <div class="step-number">4</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">예가조정</h3>
+              <p class="step-eng">Adjustment</p>
+            </div>
+          </div>
+          <!-- Step 5 -->
+          <div class="step-item step-5">
+            <div class="step-node">
+              <i class="fas fa-coins"></i>
+              <div class="step-number">5</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">실행금액</h3>
+              <p class="step-eng">Execution</p>
+            </div>
+          </div>
+          <!-- Step 6 -->
+          <div class="step-item step-6">
+            <div class="step-node">
+              <i class="fas fa-money-bill-transfer"></i>
+              <div class="step-number">6</div>
+            </div>
+            <div class="step-card">
+              <h3 class="step-title">지급금액</h3>
+              <p class="step-eng">Payment</p>
+            </div>
+          </div>
+        </div>
+        <!-- Bottom Emphasis -->
+        <div class="bottom-box">
+          <div class="chart-icon-wrapper">
+            <i class="fas fa-arrow-trend-up"></i>
+          </div>
+          <div class="box-content">
+            <h3>실시간 데이터 누적 및 손익 파악</h3>
+            <p>
+              각 단계에서 발생하는 데이터가 시스템에 실시간으로 누적되어, 별도의
+              집계 과정 없이 공사별 예상 손익을 즉시 확인할 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

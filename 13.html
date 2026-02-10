@@ -1,0 +1,544 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 13 - Performance Analysis</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Design */
+      .bg-accent {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 40%;
+        height: 100%;
+        background-color: #eff6ff; /* Blue 50 */
+        z-index: 0;
+      }
+
+      .bg-pattern {
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        border: 40px solid #f1f5f9;
+        z-index: 0;
+      }
+
+      /* Header */
+      .header {
+        padding: 40px 60px 20px;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .header-content {
+        flex: 1;
+      }
+      .sub-title {
+        color: #8b5cf6; /* Violet 500 */
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .main-title {
+        color: #1e293b; /* Slate 800 */
+        font-size: 40px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .header-desc {
+        color: #64748b;
+        font-size: 16px;
+        margin: 0;
+        max-width: 600px;
+      }
+
+      /* Dashboard Grid */
+      .dashboard-container {
+        flex: 1;
+        padding: 20px 60px 50px;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+      }
+
+      .grid-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 24px;
+        width: 100%;
+        max-width: 1200px;
+        height: 100%;
+      }
+
+      /* Analytics Card */
+      .chart-card {
+        background-color: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .card-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      }
+
+      .icon-blue {
+        background-color: #eff6ff;
+        color: #3b82f6;
+      }
+      .icon-purple {
+        background-color: #f3e8ff;
+        color: #a855f7;
+      }
+      .icon-teal {
+        background-color: #f0fdfa;
+        color: #14b8a6;
+      }
+      .icon-rose {
+        background-color: #fff1f2;
+        color: #f43f5e;
+      }
+
+      .card-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .chart-area {
+        flex: 1;
+        width: 100%;
+        height: 100%;
+        min-height: 0; /* Important for flex child */
+        position: relative;
+      }
+
+      .kpi-value {
+        font-size: 24px;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .kpi-trend {
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .trend-up {
+        color: #10b981;
+      }
+      .trend-down {
+        color: #ef4444;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-accent"></div>
+      <div class="bg-pattern"></div>
+      <!-- Header -->
+      <div class="header">
+        <div class="header-content">
+          <span class="sub-title">Data-Driven Analytics</span>
+          <h1 class="main-title">데이터 기반 의사결정</h1>
+          <p style="margin-top: 10px; color: #64748b; font-size: 18px">
+            실시간으로 수집된 현장 데이터를 분석하여 경영 인사이트를 제공합니다.
+          </p>
+        </div>
+        <div
+          style="
+            background-color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+          "
+        >
+          <i class="fas fa-calendar-alt text-gray-400"></i>
+          <span style="font-size: 14px; color: #475569; font-weight: 500"
+            >2026.02 기준 리포트</span
+          >
+        </div>
+      </div>
+      <!-- Dashboard Grid -->
+      <div class="dashboard-container">
+        <div class="grid-wrapper">
+          <!-- Chart 1: Performance Dashboard -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-box icon-blue">
+                  <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3 class="card-title">실적 관리 대시보드</h3>
+              </div>
+              <div style="text-align: right">
+                <span class="kpi-value">92.5%</span>
+                <div class="kpi-trend trend-up">
+                  <i class="fas fa-arrow-up"></i>
+                  <span>전월 대비 4.2%</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-area" id="chart-performance"></div>
+          </div>
+          <!-- Chart 2: Profitability -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-box icon-purple">
+                  <i class="fas fa-percentage"></i>
+                </div>
+                <h3 class="card-title">공사별 손익 분석</h3>
+              </div>
+              <div style="text-align: right">
+                <span class="kpi-value">18.4%</span>
+                <span style="font-size: 12px; color: #64748b; display: block"
+                  >평균 이익률</span
+                >
+              </div>
+            </div>
+            <div class="chart-area" id="chart-profit"></div>
+          </div>
+          <!-- Chart 3: Revenue/Expense -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-box icon-teal">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="card-title">매출/지출 현황 추세</h3>
+              </div>
+              <div style="display: flex; gap: 15px">
+                <div style="display: flex; align-items: center; gap: 5px">
+                  <div
+                    style="
+                      width: 8px;
+                      height: 8px;
+                      background-color: #14b8a6;
+                      border-radius: 50%;
+                    "
+                  ></div>
+                  <span style="font-size: 12px; color: #64748b">매출</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px">
+                  <div
+                    style="
+                      width: 8px;
+                      height: 8px;
+                      background-color: #f43f5e;
+                      border-radius: 50%;
+                    "
+                  ></div>
+                  <span style="font-size: 12px; color: #64748b">지출</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-area" id="chart-trend"></div>
+          </div>
+          <!-- Chart 4: Cost Breakdown -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <div class="icon-box icon-rose">
+                  <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3 class="card-title">원가 요소별 기여도</h3>
+              </div>
+            </div>
+            <div class="chart-area" id="chart-cost"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Chart 1: Performance (Bar + Line)
+      const chartPerformance = echarts.init(
+        document.getElementById("chart-performance"),
+      );
+      const optionPerformance = {
+        grid: { top: "15%", bottom: "10%", left: "10%", right: "10%" },
+        tooltip: { trigger: "axis" },
+        legend: { show: false },
+        xAxis: {
+          type: "category",
+          data: ["1Q", "2Q", "3Q", "4Q"],
+          axisLine: { lineStyle: { color: "#e2e8f0" } },
+          axisLabel: { color: "#64748b" },
+        },
+        yAxis: [
+          {
+            type: "value",
+            name: "금액(억)",
+            nameTextStyle: { color: "#94a3b8", align: "right" },
+            splitLine: { lineStyle: { type: "dashed", color: "#f1f5f9" } },
+            axisLabel: { color: "#64748b" },
+          },
+          {
+            type: "value",
+            name: "달성률(%)",
+            show: false,
+          },
+        ],
+        series: [
+          {
+            name: "계획",
+            type: "bar",
+            data: [12, 15, 18, 20],
+            itemStyle: { color: "#e2e8f0", borderRadius: [4, 4, 0, 0] },
+            barWidth: "20%",
+          },
+          {
+            name: "실적",
+            type: "bar",
+            data: [11, 16, 17, 22],
+            itemStyle: { color: "#3b82f6", borderRadius: [4, 4, 0, 0] },
+            barWidth: "20%",
+          },
+          {
+            name: "달성률",
+            type: "line",
+            yAxisIndex: 1,
+            data: [91, 106, 94, 110],
+            itemStyle: { color: "#f59e0b" },
+            lineStyle: { width: 3 },
+          },
+        ],
+      };
+      chartPerformance.setOption(optionPerformance);
+
+      // Chart 2: Profitability (Horizontal Bar)
+      const chartProfit = echarts.init(document.getElementById("chart-profit"));
+      const optionProfit = {
+        grid: { top: "5%", bottom: "10%", left: "25%", right: "15%" },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        xAxis: {
+          type: "value",
+          splitLine: { show: false },
+          axisLabel: { show: false },
+        },
+        yAxis: {
+          type: "category",
+          data: ["도곡동 현장", "판교 오피스", "성수동 카페", "역삼 사옥"],
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: "#475569", fontWeight: 500 },
+        },
+        series: [
+          {
+            name: "이익률",
+            type: "bar",
+            data: [22, 19, 15, 12],
+            itemStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: "#c084fc" },
+                { offset: 1, color: "#7e22ce" },
+              ]),
+              borderRadius: [0, 4, 4, 0],
+            },
+            barWidth: "40%",
+            label: {
+              show: true,
+              position: "right",
+              formatter: "{c}%",
+              color: "#7e22ce",
+              fontWeight: "bold",
+            },
+          },
+        ],
+      };
+      chartProfit.setOption(optionProfit);
+
+      // Chart 3: Trends (Area Line)
+      const chartTrend = echarts.init(document.getElementById("chart-trend"));
+      const optionTrend = {
+        grid: { top: "15%", bottom: "10%", left: "10%", right: "5%" },
+        tooltip: { trigger: "axis" },
+        xAxis: {
+          type: "category",
+          boundaryGap: false,
+          data: ["9월", "10월", "11월", "12월", "1월", "2월"],
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: { color: "#94a3b8" },
+        },
+        yAxis: {
+          type: "value",
+          splitLine: { lineStyle: { type: "dashed", color: "#f1f5f9" } },
+          axisLabel: { show: false },
+        },
+        series: [
+          {
+            name: "매출",
+            type: "line",
+            smooth: true,
+            data: [120, 132, 101, 134, 90, 230],
+            itemStyle: { color: "#14b8a6" },
+            areaStyle: { color: "rgba(20, 184, 166, 0.1)" },
+            showSymbol: false,
+            lineStyle: { width: 3 },
+          },
+          {
+            name: "지출",
+            type: "line",
+            smooth: true,
+            data: [220, 182, 191, 234, 290, 330],
+            itemStyle: { color: "#f43f5e" },
+            areaStyle: { color: "rgba(244, 63, 94, 0.1)" },
+            showSymbol: false,
+            lineStyle: { width: 3 },
+          },
+        ],
+      };
+      chartTrend.setOption(optionTrend);
+
+      // Chart 4: Cost Breakdown (Doughnut)
+      const chartCost = echarts.init(document.getElementById("chart-cost"));
+      const optionCost = {
+        tooltip: { trigger: "item" },
+        legend: {
+          orient: "vertical",
+          right: "5%",
+          top: "center",
+          itemGap: 15,
+          textStyle: { color: "#64748b" },
+        },
+        series: [
+          {
+            name: "원가 요소",
+            type: "pie",
+            radius: ["40%", "70%"],
+            center: ["35%", "50%"],
+            avoidLabelOverlap: false,
+            itemStyle: {
+              borderRadius: 5,
+              borderColor: "#fff",
+              borderWidth: 2,
+            },
+            label: { show: false },
+            labelLine: { show: false },
+            data: [
+              { value: 45, name: "자재비", itemStyle: { color: "#3b82f6" } },
+              { value: 30, name: "외주비", itemStyle: { color: "#0ea5e9" } },
+              { value: 15, name: "노무비", itemStyle: { color: "#6366f1" } },
+              { value: 10, name: "경비", itemStyle: { color: "#a855f7" } },
+            ],
+          },
+        ],
+      };
+      chartCost.setOption(optionCost);
+
+      // Handle resize if needed (though slide size is fixed)
+      window.addEventListener("resize", () => {
+        chartPerformance.resize();
+        chartProfit.resize();
+        chartTrend.resize();
+        chartCost.resize();
+      });
+    </script>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

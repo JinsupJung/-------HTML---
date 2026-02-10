@@ -1,0 +1,394 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 4 - Organization Chart</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+
+      /* Background Pattern */
+      .bg-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(#e2e8f0 1px, transparent 1px),
+          linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        background-size: 40px 40px;
+        z-index: 0;
+        opacity: 0.4;
+      }
+
+      /* Header */
+      .header {
+        padding: 50px 80px 20px;
+        z-index: 10;
+        text-align: center;
+      }
+      .sub-title {
+        color: #3b82f6;
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        color: #1e3a8a;
+        font-size: 36px;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      /* Org Chart Container */
+      .org-chart-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center; /* Center vertically */
+        padding-bottom: 40px;
+        z-index: 10;
+        position: relative;
+      }
+
+      /* CEO Level */
+      .ceo-level {
+        margin-bottom: 50px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .ceo-card {
+        width: 280px;
+        background-color: #1e3a8a;
+        color: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(30, 58, 138, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        position: relative;
+      }
+
+      .ceo-icon {
+        width: 60px;
+        height: 60px;
+        background-color: #3b82f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .ceo-info h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+      }
+
+      .ceo-info p {
+        font-size: 14px;
+        color: #bfdbfe;
+        margin: 0;
+        font-weight: 500;
+      }
+
+      /* Connecting Lines */
+      .connector-vertical {
+        width: 2px;
+        background-color: #cbd5e1;
+        height: 30px;
+        position: absolute;
+        left: 50%;
+        bottom: -30px;
+        transform: translateX(-50%);
+      }
+
+      .branch-line {
+        height: 2px;
+        background-color: #cbd5e1;
+        width: 840px; /* Adjust based on children width */
+        position: absolute;
+        top: -20px; /* Relative to children-level */
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Children Level */
+      .children-level {
+        display: flex;
+        gap: 24px;
+        position: relative;
+        padding-top: 20px;
+      }
+
+      .dept-card {
+        width: 260px;
+        background-color: white;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-top: 4px solid #3b82f6;
+        position: relative;
+        transition: transform 0.2s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dept-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .dept-connector {
+        width: 2px;
+        height: 20px;
+        background-color: #cbd5e1;
+        position: absolute;
+        top: -24px; /* Connect to branch line */
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .dept-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .dept-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background-color: #eff6ff;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .dept-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      .role-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .role-item {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 8px;
+        padding-left: 14px;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .role-item::before {
+        content: "•";
+        color: #3b82f6;
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: bold;
+      }
+
+      /* Advisory Style Override */
+      .advisory-card {
+        border-top-color: #94a3b8;
+        background-color: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-top: 4px solid #94a3b8; /* Keep top accent */
+      }
+
+      .advisory-card .dept-icon {
+        background-color: #f1f5f9;
+        color: #64748b;
+      }
+
+      .advisory-card .dept-title {
+        color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background -->
+      <div class="bg-grid"></div>
+      <!-- Header -->
+      <div class="header">
+        <p class="sub-title">조직 구성</p>
+        <h1 class="main-title">전문성과 혁신의 조직 체계</h1>
+      </div>
+      <!-- Org Chart -->
+      <div class="org-chart-wrapper">
+        <!-- Level 1: CEO -->
+        <div class="ceo-level">
+          <div class="ceo-card">
+            <div class="ceo-icon">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="ceo-info">
+              <h3>황치환</h3>
+              <p>CEO / 대표이사</p>
+            </div>
+          </div>
+          <!-- Vertical Line from CEO -->
+          <div class="connector-vertical"></div>
+        </div>
+        <!-- Level 2: Departments -->
+        <div class="children-level">
+          <!-- Branch Line connecting all children -->
+          <div class="branch-line"></div>
+          <!-- Advisory Group -->
+          <div class="dept-card advisory-card">
+            <div class="dept-connector"></div>
+            <div class="dept-header">
+              <div class="dept-icon">
+                <i class="fas fa-scale-balanced"></i>
+              </div>
+              <h3 class="dept-title">자문위원단</h3>
+            </div>
+            <ul class="role-list">
+              <li class="role-item">IT 보안 자문</li>
+              <li class="role-item">데이터 사이언티스트</li>
+              <li class="role-item">인테리어 업계 전문가</li>
+              <li class="role-item">법률/노무 자문</li>
+            </ul>
+          </div>
+          <!-- Customer Success -->
+          <div class="dept-card">
+            <div class="dept-connector"></div>
+            <div class="dept-header">
+              <div class="dept-icon">
+                <i class="fas fa-users-cog"></i>
+              </div>
+              <h3 class="dept-title">고객성공본부</h3>
+            </div>
+            <ul class="role-list">
+              <li class="role-item">고객 온보딩 및 교육</li>
+              <li class="role-item">시스템 운영 지원 (CS)</li>
+              <li class="role-item">고객 피드백 관리</li>
+              <li class="role-item">성공 사례 발굴</li>
+            </ul>
+          </div>
+          <!-- Product -->
+          <div class="dept-card">
+            <div class="dept-connector"></div>
+            <div class="dept-header">
+              <div class="dept-icon">
+                <i class="fas fa-laptop-code"></i>
+              </div>
+              <h3 class="dept-title">제품본부</h3>
+            </div>
+            <ul class="role-list">
+              <li class="role-item">서비스 기획 및 설계</li>
+              <li class="role-item">UI/UX 디자인</li>
+              <li class="role-item">시스템 개발 및 운영</li>
+              <li class="role-item">데이터 분석 및 AI</li>
+            </ul>
+          </div>
+          <!-- Sales & Marketing -->
+          <div class="dept-card">
+            <div class="dept-connector"></div>
+            <div class="dept-header">
+              <div class="dept-icon">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <h3 class="dept-title">영업마케팅본부</h3>
+            </div>
+            <ul class="role-list">
+              <li class="role-item">B2B 세일즈</li>
+              <li class="role-item">브랜드 마케팅</li>
+              <li class="role-item">콘텐츠 제작</li>
+              <li class="role-item">파트너십 관리</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Logo/Deco -->
+      <div style="position: absolute; bottom: 30px; right: 40px; opacity: 0.5">
+        <i class="fas fa-cube" style="font-size: 24px; color: #cbd5e1"></i>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

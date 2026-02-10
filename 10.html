@@ -1,0 +1,607 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 10 - Schedule Management</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #f8fafc;
+      }
+      /* Background Decorations */
+      .bg-accent-bar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 300px;
+        background-color: #1e3a8a; /* Deep Blue */
+        z-index: 0;
+      }
+
+      .bg-accent-circle {
+        position: absolute;
+        top: -100px;
+        left: 150px;
+        width: 300px;
+        height: 300px;
+        background-color: #2563eb; /* Blue 600 */
+        border-radius: 50%;
+        opacity: 0.1;
+        z-index: 0;
+      }
+
+      .bg-grid-pattern {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 980px;
+        height: 100%;
+        background-image:
+          linear-gradient(#e2e8f0 1px, transparent 1px),
+          linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.3;
+        z-index: 0;
+      }
+
+      /* Header Area */
+      .header-section {
+        position: absolute;
+        top: 60px;
+        left: 60px;
+        z-index: 10;
+        width: 260px; /* Fits inside the blue bar mostly */
+      }
+
+      .sub-title {
+        color: #93c5fd; /* Blue 300 */
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 15px;
+      }
+
+      .main-title {
+        color: #ffffff;
+        font-size: 42px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.2;
+        text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-desc {
+        color: #bfdbfe;
+        font-size: 16px;
+        margin-top: 20px;
+        line-height: 1.6;
+        font-weight: 400;
+      }
+
+      /* Main Content Grid */
+      .content-area {
+        position: absolute;
+        top: 0;
+        left: 300px; /* Offset for left sidebar */
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 60px;
+        z-index: 10;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 24px;
+        width: 100%;
+        height: 580px;
+      }
+
+      /* KPI Card Styles */
+      .kpi-card {
+        background-color: white;
+        border-radius: 20px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f1f5f9;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.1);
+        border-color: #bfdbfe;
+      }
+
+      .kpi-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .icon-blue {
+        background-color: #eff6ff;
+        color: #2563eb;
+      }
+      .icon-indigo {
+        background-color: #eef2ff;
+        color: #4f46e5;
+      }
+      .icon-teal {
+        background-color: #f0fdfa;
+        color: #0d9488;
+      }
+      .icon-rose {
+        background-color: #fff1f2;
+        color: #e11d48;
+      }
+
+      .kpi-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+      }
+
+      .kpi-desc {
+        font-size: 15px;
+        color: #64748b;
+        margin-bottom: 20px;
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      /* Visual Elements inside cards */
+      .visual-container {
+        background-color: #f8fafc;
+        border-radius: 12px;
+        padding: 20px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      /* Gantt Chart Visual */
+      .gantt-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .gantt-row {
+        display: flex;
+        align-items: center;
+        height: 8px;
+        background-color: #e2e8f0;
+        border-radius: 4px;
+        position: relative;
+      }
+      .gantt-bar {
+        height: 100%;
+        border-radius: 4px;
+        position: absolute;
+      }
+      .bar-1 {
+        left: 10%;
+        width: 40%;
+        background-color: #3b82f6;
+      }
+      .bar-2 {
+        left: 45%;
+        width: 30%;
+        background-color: #10b981;
+        opacity: 0.8;
+      }
+      .bar-3 {
+        left: 70%;
+        width: 25%;
+        background-color: #f59e0b;
+        opacity: 0.8;
+      }
+
+      .gantt-label {
+        font-size: 11px;
+        color: #64748b;
+        margin-bottom: 2px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      /* Daily Report Visual */
+      .report-stack {
+        position: relative;
+        width: 60px;
+        height: 70px;
+      }
+      .doc-sheet {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+        gap: 6px;
+      }
+      .doc-line {
+        height: 4px;
+        background-color: #e2e8f0;
+        border-radius: 2px;
+      }
+      .doc-line.short {
+        width: 60%;
+      }
+
+      .sheet-1 {
+        top: 0;
+        left: 0;
+        transform: rotate(-5deg);
+        z-index: 1;
+      }
+      .sheet-2 {
+        top: 0;
+        left: 0;
+        transform: rotate(5deg);
+        z-index: 2;
+      }
+      .sheet-3 {
+        top: 0;
+        left: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2563eb;
+        font-size: 24px;
+      }
+
+      .report-stat {
+        margin-left: 30px;
+        text-align: left;
+      }
+      .stat-value {
+        font-size: 24px;
+        font-weight: 800;
+        color: #1e293b;
+      }
+      .stat-label {
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      /* Progress Visual */
+      .progress-circle-wrap {
+        position: relative;
+        width: 90px;
+        height: 90px;
+      }
+      .progress-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+      .p-val {
+        font-size: 22px;
+        font-weight: 800;
+        color: #1e293b;
+        display: block;
+      }
+      .p-lbl {
+        font-size: 10px;
+        color: #64748b;
+        text-transform: uppercase;
+      }
+
+      /* Alert Visual */
+      .alert-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 10px;
+        background-color: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border-left: 3px solid #e2e8f0;
+      }
+      .alert-row.warning {
+        border-left-color: #f59e0b;
+      }
+      .alert-row.info {
+        border-left-color: #3b82f6;
+      }
+      .alert-icon {
+        font-size: 14px;
+      }
+      .alert-text {
+        font-size: 12px;
+        color: #475569;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Backgrounds -->
+      <div class="bg-accent-bar"></div>
+      <div class="bg-accent-circle"></div>
+      <div class="bg-grid-pattern"></div>
+      <!-- Sidebar Header -->
+      <div class="header-section">
+        <span class="sub-title">KOINBIZ SCHEDULE</span>
+        <h1 class="main-title">체계적인<br />공정 및 일정<br />관리</h1>
+        <p class="header-desc">
+          현장의 진행 상황을 실시간으로 파악하고 데이터 기반으로 일정을 조율하여
+          공기 지연 리스크를 최소화합니다.
+        </p>
+      </div>
+      <!-- Content Grid -->
+      <div class="content-area">
+        <div class="dashboard-grid">
+          <!-- Card 1: Schedule Gantt -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="icon-box icon-blue">
+                <i class="fas fa-stream"></i>
+              </div>
+              <h3 class="kpi-title">공정표 관리</h3>
+            </div>
+            <p class="kpi-desc">
+              전체 공사 일정을 공종별로 시각화하여 계획 대비 진행 상황을 한눈에
+              파악합니다.
+            </p>
+            <div class="visual-container">
+              <div class="gantt-wrapper">
+                <div>
+                  <div class="gantt-label">
+                    <span>철거 공사</span><span>100%</span>
+                  </div>
+                  <div class="gantt-row">
+                    <div
+                      class="gantt-bar bar-1"
+                      style="width: 100%; background-color: #94a3b8"
+                    ></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="gantt-label">
+                    <span>목공사</span><span>45%</span>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar bar-2"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="gantt-label">
+                    <span>전기 공사</span><span>Wait</span>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar bar-3"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2: Daily Report -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="icon-box icon-indigo">
+                <i class="fas fa-clipboard-check"></i>
+              </div>
+              <h3 class="kpi-title">공사일보 작성</h3>
+            </div>
+            <p class="kpi-desc">
+              현장 사진과 작업 내용을 모바일로 간편하게 입력하고 본사와
+              실시간으로 공유합니다.
+            </p>
+            <div class="visual-container">
+              <div class="report-stack">
+                <div class="doc-sheet sheet-1"></div>
+                <div class="doc-sheet sheet-2"></div>
+                <div class="doc-sheet sheet-3">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+              <div class="report-stat">
+                <div class="stat-value">Real-time</div>
+                <div class="stat-label">현장 상황 공유</div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3: Progress Rate -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="icon-box icon-teal">
+                <i class="fas fa-chart-pie"></i>
+              </div>
+              <h3 class="kpi-title">진척률 모니터링</h3>
+            </div>
+            <p class="kpi-desc">
+              계획 대비 실적 진척률을 자동으로 산출하여 프로젝트의 건전성을
+              관리합니다.
+            </p>
+            <div class="visual-container">
+              <!-- SVG Doughnut Chart -->
+              <div class="progress-circle-wrap">
+                <svg height="90" viewbox="0 0 100 100" width="90">
+                  <circle
+                    cx="50"
+                    cy="50"
+                    fill="none"
+                    r="40"
+                    stroke="#e2e8f0"
+                    stroke-width="8"
+                  ></circle>
+                  <circle
+                    cx="50"
+                    cy="50"
+                    fill="none"
+                    r="40"
+                    stroke="#0d9488"
+                    stroke-dasharray="251.2"
+                    stroke-dashoffset="62.8"
+                    stroke-linecap="round"
+                    stroke-width="8"
+                    transform="rotate(-90 50 50)"
+                  ></circle>
+                </svg>
+                <div class="progress-text">
+                  <span class="p-val">75%</span>
+                  <span class="p-lbl">Total</span>
+                </div>
+              </div>
+              <div
+                style="
+                  margin-left: 30px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                "
+              >
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <div
+                    style="
+                      width: 10px;
+                      height: 10px;
+                      background-color: #0d9488;
+                      border-radius: 50%;
+                    "
+                  ></div>
+                  <span style="font-size: 12px; color: #475569">실적: 75%</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <div
+                    style="
+                      width: 10px;
+                      height: 10px;
+                      background-color: #e2e8f0;
+                      border-radius: 50%;
+                    "
+                  ></div>
+                  <span style="font-size: 12px; color: #475569">계획: 80%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Card 4: Schedule Alerts -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="icon-box icon-rose">
+                <i class="fas fa-bell"></i>
+              </div>
+              <h3 class="kpi-title">일정 알림</h3>
+            </div>
+            <p class="kpi-desc">
+              공정 간 의존관계를 분석하여 선행 공정 지연 시 후행 공정에 자동으로
+              알림을 보냅니다.
+            </p>
+            <div
+              class="visual-container"
+              style="flex-direction: column; justify-content: center"
+            >
+              <div class="alert-row warning">
+                <i
+                  class="fas fa-exclamation-triangle alert-icon text-yellow-500"
+                ></i>
+                <span class="alert-text">도장 공사 지연 예상 (+2일)</span>
+              </div>
+              <div class="alert-row info">
+                <i class="fas fa-info-circle alert-icon text-blue-500"></i>
+                <span class="alert-text">금일 타일 반입 예정</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>

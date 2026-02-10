@@ -1,0 +1,316 @@
+<!doctype html>
+
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Slide 14 - Closing</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3f4f6;
+        font-family: "Noto Sans KR", sans-serif;
+        overflow: hidden;
+
+        /* 화면 정중앙 정렬을 위한 추가 코드 */
+        display: flex; /* Flexbox 활성화 */
+        justify-content: center; /* 가로 정중앙 */
+        align-items: center; /* 세로 정중앙 */
+        min-height: 100vh; /* 화면 높이를 브라우저 전체 높이로 설정 */
+      }
+
+      .slide-container {
+        width: 1280px;
+        height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        background-color: #1e3a8a; /* Deep Blue base */
+        color: white;
+      }
+      /* Background Decorations (No CSS Gradients) */
+      .bg-circle-1 {
+        position: absolute;
+        top: -200px;
+        right: -200px;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        background-color: #1e40af; /* Blue 800 */
+        opacity: 0.4;
+        z-index: 0;
+      }
+
+      .bg-circle-2 {
+        position: absolute;
+        bottom: -150px;
+        left: -150px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background-color: #172554; /* Blue 950 */
+        opacity: 0.6;
+        z-index: 0;
+      }
+
+      .bg-grid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(
+          rgba(255, 255, 255, 0.1) 1px,
+          transparent 1px
+        );
+        background-size: 40px 40px;
+        z-index: 0;
+      }
+
+      .decorative-line {
+        position: absolute;
+        height: 2px;
+        background-color: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+      }
+
+      /* Main Content */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        text-align: center;
+      }
+
+      .thank-you-text {
+        font-size: 24px;
+        color: #93c5fd; /* Blue 300 */
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+        display: inline-block;
+        border: 1px solid rgba(147, 197, 253, 0.3);
+        padding: 10px 30px;
+        border-radius: 50px;
+        background-color: rgba(30, 58, 138, 0.5);
+      }
+
+      .main-headline {
+        font-size: 64px;
+        font-weight: 900;
+        line-height: 1.2;
+        margin: 0 0 30px 0;
+        color: #ffffff;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .sub-headline {
+        font-size: 24px;
+        font-weight: 400;
+        color: #bfdbfe; /* Blue 200 */
+        line-height: 1.6;
+        margin: 0 0 60px 0;
+        max-width: 800px;
+      }
+
+      /* Contact Box */
+      .contact-container {
+        display: flex;
+        gap: 40px;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 30px 60px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .contact-container:hover {
+        transform: translateY(-5px);
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .icon-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: white;
+        color: #1e3a8a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+
+      .contact-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-label {
+        font-size: 12px;
+        color: #93c5fd;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+
+      .contact-value {
+        font-size: 18px;
+        color: white;
+        font-weight: 700;
+      }
+
+      /* Footer */
+      .footer {
+        height: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+        opacity: 0.5;
+      }
+
+      .logo-text {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: white;
+      }
+
+      /* Animated Elements */
+      .floating-icon {
+        position: absolute;
+        color: white;
+        opacity: 0.1;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <!-- Background Elements -->
+      <div class="bg-circle-1"></div>
+      <div class="bg-circle-2"></div>
+      <div class="bg-grid"></div>
+      <!-- Floating Decor -->
+      <i
+        class="fas fa-cube floating-icon"
+        style="
+          font-size: 100px;
+          top: 100px;
+          left: 100px;
+          transform: rotate(-15deg);
+        "
+      ></i>
+      <i
+        class="fas fa-layer-group floating-icon"
+        style="
+          font-size: 120px;
+          bottom: 150px;
+          right: 100px;
+          transform: rotate(15deg);
+        "
+      ></i>
+      <i
+        class="fas fa-network-wired floating-icon"
+        style="font-size: 60px; top: 150px; right: 250px; opacity: 0.05"
+      ></i>
+      <!-- Main Content -->
+      <div class="content-wrapper">
+        <div class="thank-you-text">Thank You</div>
+        <h1 class="main-headline">
+          함께 만들어가는<br />
+          인테리어 산업의 미래
+        </h1>
+        <p class="sub-headline">
+          코인비즈와 함께<br />
+          대한민국 인테리어 산업의 새로운 표준을 만들어갑니다.
+        </p>
+        <div class="contact-container">
+          <div class="contact-item">
+            <div class="icon-circle">
+              <i class="fas fa-home"></i>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">Official Website</span>
+              <span class="contact-value">www.koinbiz.com</span>
+            </div>
+          </div>
+          <div
+            style="
+              width: 1px;
+              height: 50px;
+              background-color: rgba(255, 255, 255, 0.2);
+            "
+          ></div>
+          <div class="contact-item">
+            <div class="icon-circle">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">ERP System</span>
+              <span class="contact-value">erp.koinbiz.com</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer Logo -->
+      <div class="footer">
+        <div class="logo-text">KOINBIZ</div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("click", function () {
+        // 1. 현재 파일 이름에서 숫자만 추출 (예: "1.html" -> 1)
+        const currentPath = window.location.pathname;
+        const fileName = currentPath.substring(
+          currentPath.lastIndexOf("/") + 1,
+        );
+        const currentPageNum = parseInt(fileName.replace(/[^0-9]/g, "")) || 1;
+
+        // 2. 다음 페이지 번호 설정
+        const nextPageNum = currentPageNum + 1;
+        const lastPage = 14; // 전체 페이지 수
+
+        // 3. 페이지 이동 로직
+        if (nextPageNum <= lastPage) {
+          window.location.href = `${nextPageNum}.html`;
+        } else {
+          // 마지막 페이지일 경우 첫 페이지로 가거나 안내
+          if (confirm("마지막 페이지입니다. 처음으로 돌아갈까요?")) {
+            window.location.href = "1.html";
+          }
+        }
+      });
+
+      // 마우스 커서를 포인터로 변경하여 클릭 가능함을 알림
+      document.body.style.cursor = "pointer";
+    </script>
+  </body>
+</html>
